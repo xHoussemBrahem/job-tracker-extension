@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <div class="header">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">JobTracker</span>
+    </div>
+    <div id="status-dot" class="dot dot-checking" title="Checking API..."></div>
+  </div>
+
+  <!-- ── NOT ON JOB PAGE ────────────────────────── -->
+  <div id="view-not-job" class="view hidden">
+    <div class="empty-state">
+      <div class="empty-icon">⊘</div>
+      <div class="empty-title">Not a job page</div>
+      <div class="empty-sub">Navigate to a LinkedIn job posting to save it.</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN FORM ───────────────────────────────── -->
+  <div id="view-form" class="view hidden">
+
+    <div id="scrape-status" class="scrape-status hidden">
+      <span class="scrape-icon">✓</span> Auto-filled from LinkedIn
+    </div>
+
+    <div class="form">
+
+      <label class="field">
+        <span class="label">Company <span class="req">*</span></span>
+        <input id="f-company" type="text" class="input" placeholder="e.g. Grab" />
+      </label>
+
+      <label class="field">
+        <span class="label">Role <span class="req">*</span></span>
+        <input id="f-role" type="text" class="input" placeholder="e.g. Backend Engineer" />
+      </label>
+
+      <label class="field">
+        <span class="label">Location</span>
+        <input id="f-location" type="text" class="input" placeholder="e.g. Kuala Lumpur" />
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span class="label">Salary Min (MYR)</span>
+          <input id="f-salary-min" type="number" class="input" placeholder="5000" />
+        </label>
+        <label class="field">
+          <span class="label">Salary Max (MYR)</span>
+          <input id="f-salary-max" type="number" class="input" placeholder="9000" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="label">Notes</span>
+        <textarea id="f-notes" class="input textarea" rows="2" placeholder="Referral, recruiter name, key notes..."></textarea>
+      </label>
+
+      <!-- hidden -->
+      <input id="f-url"    type="hidden" />
+      <input id="f-date"   type="hidden" />
+
+    </div>
+
+    <div id="error-msg" class="error-msg hidden"></div>
+
+    <div class="actions">
+      <button id="btn-save" class="btn-save">
+        <span id="btn-text">Save Application</span>
+        <span id="btn-spinner" class="spinner hidden">◌</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ── SUCCESS ─────────────────────────────────── -->
+  <div id="view-success" class="view hidden">
+    <div class="success-state">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Saved!</div>
+      <div class="success-company" id="success-company"></div>
+      <div class="success-role"   id="success-role"></div>
+      <div class="success-actions">
+        <button id="btn-view-tracker" class="btn-outline">Open Tracker ↗</button>
+        <button id="btn-save-another" class="btn-ghost">Save another</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── API DOWN ─────────────────────────────────── -->
+  <div id="view-api-down" class="view hidden">
+    <div class="empty-state">
+      <div class="empty-icon">⚡</div>
+      <div class="empty-title">API not reachable</div>
+      <div class="empty-sub">Make sure your Spring Boot backend is running on <code>localhost:8080</code></div>
+      <button id="btn-retry" class="btn-outline" style="margin-top:14px">Retry</button>
+    </div>
+  </div>
+
+  <!-- ── SETTINGS ────────────────────────────────── -->
+  <div class="settings-row">
+    <span class="settings-label">API:</span>
+    <input id="api-url-input" class="settings-input" type="text" placeholder="http://localhost:8080" />
+    <button id="btn-save-url" class="btn-tiny">Save</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
